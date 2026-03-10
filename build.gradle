@@ -1,0 +1,46 @@
+plugins {
+    id 'java'
+}
+
+group = 'framework'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    cucumberVersion = '7.15.0'
+    seleniumVersion = '4.21.0'
+    junitVersion = '5.10.2'
+}
+
+dependencies {
+
+    // Selenium
+    implementation "org.seleniumhq.selenium:selenium-java:${seleniumVersion}"
+
+    // WebDriver Manager
+    implementation 'io.github.bonigarcia:webdrivermanager:5.7.0'
+
+    // Cucumber
+    testImplementation "io.cucumber:cucumber-java:${cucumberVersion}"
+    testImplementation "io.cucumber:cucumber-junit-platform-engine:${cucumberVersion}"
+
+    // JUnit
+    testImplementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
+    testImplementation "org.junit.platform:junit-platform-suite:1.10.2"
+
+}
+
+test {
+
+    useJUnitPlatform()
+
+    systemProperty "browser", project.findProperty("browser")
+    systemProperty "baseUrl", project.findProperty("baseUrl")
+
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+}
