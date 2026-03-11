@@ -43,4 +43,26 @@ test {
     testLogging {
         events "passed", "skipped", "failed"
     }
+    
+    // Exclude Cucumber tests from regular test task
+    exclude "**/runners/**"
+}
+
+task cucumberTest(type: Test) {
+    group = 'verification'
+    description = 'Runs Cucumber tests'
+    
+    useJUnitPlatform()
+    
+    include '**/runners/**'
+    
+    systemProperty "browser", project.findProperty("browser")
+    systemProperty "baseUrl", project.findProperty("baseUrl")
+    systemProperty "cucumber.filter.tags", project.findProperty("cucumber.filter.tags") ?: ""
+
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+    
+    shouldRunAfter test
 }
